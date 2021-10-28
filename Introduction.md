@@ -1,3 +1,0 @@
-## Overview
-Welcome to the PWA for ODE Server-Side wiki!
-In this section you will find all the documentation related to the operation of the server developed for the resolution of differential equations of our PWA. The developed server has an API structure developed through Flask, so the code exposed in this documentation is almost entirely Python. The objective of this documentation is to provide the reader with a deeper perspective of the development of the project and can use it for their future projects or for an implementation of the same.
