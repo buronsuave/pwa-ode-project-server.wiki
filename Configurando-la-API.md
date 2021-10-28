@@ -1,1 +1,2 @@
-En esta sección se abordara la estructura básica de rutas y funciones que fueron desarrollados en el proyecto para montar un servidor de Flask en formato API
+## Introducción
+En esta sección se abordara la estructura básica de rutas y funciones que fueron desarrollados en el proyecto para montar un servidor de Flask en formato API. Hablaremos del desarrollo del archivo principal que corre en el servidor: el punto de entrada [api.py](https://github.com/buronsuave/pwa-ode-project-server/blob/master/api.py), y también se da una perspectiva de la estructura de archivos del servidor
