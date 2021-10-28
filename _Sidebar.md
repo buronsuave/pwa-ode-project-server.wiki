@@ -6,7 +6,7 @@
 
 ## Servidor
 - [Introducción](https://github.com/buronsuave/pwa-ode-project-server/wiki)
-- Modulo 1
+- [Configurando la API](https://github.com/buronsuave/pwa-ode-project-server/wiki/Configurando-la-API)
 - Modulo 2
 - Modulo 3
 - Modulo 4
