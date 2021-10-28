@@ -1,3 +1,2 @@
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-AMS_CHTML"></script>
-## Prueba de LaTeX en Markdown
-\\[ a^2 = b^2 + c^2 \\]
+## Introducción
+El módulo de integración se encarga de resolver las integrales que son solicitadas por el controlador para construir una solución. Además de proporcionar una solución simbólica construye los pasos en formato LaTeX para resolver la integral en cuestión; dichos pasos son después añadidos a la solución en proceso. En esta sección se explorará el proceso del módulo para dar con la solución de la integral
