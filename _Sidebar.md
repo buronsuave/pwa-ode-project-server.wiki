@@ -8,5 +8,5 @@
 - [Introducción](https://github.com/buronsuave/pwa-ode-project-server/wiki)
 - [Configurando la API](https://github.com/buronsuave/pwa-ode-project-server/wiki/Configurando-la-API)
 - [Controlador](https://github.com/buronsuave/pwa-ode-project-server/wiki/Controlador)
-- Modulo 3
+- [Solver](https://github.com/buronsuave/pwa-ode-project-server/wiki/Solver)
 - Modulo 4
