@@ -34,8 +34,7 @@ El archivo controller.py es básicamente la definición de la función ```solve(
 - ```user_type```: Se espera que sea una string con alguno de los siguientes dos valores: "teacher", "student". El valor por defecto es "student".
 El método retorna un arreglo de pasos para resolver la ecuación diferencial. La estructura de este arreglo es, en formato JSON:
 ```js
-// Solución
-[
+[ // Solución
     [ // Paso 1
         // Titulo del Paso 1
         "Paso 1", 
