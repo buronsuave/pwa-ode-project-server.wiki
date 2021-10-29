@@ -67,8 +67,6 @@ Para la API desarrollada en este proyecto, las rutas que son atendidas por nuest
 - ```/update/atm```: Acepta llamadas en ```POST```. Actualiza el catálogo de integrales atómicas.
 - ```/update/rec```: Acepta llamadas en ```POST```. Actualiza el catálogo de integrales recursivas.
 
-### TODO: Explicar la funcionalidad de cada uno de los métodos por capítulos aquí
-
 ### Ruta ```/solve```
 ```python
 @app.route("/solve", methods = ["POST", "GET"])
@@ -129,6 +127,36 @@ def parseToLatex():
     return response
 ```
 Este método manda a llamar a la función ```parseSympy()``` del módulo traductor, el cual recibe una string en el formato de texto solicitado al usuario desde el cliente para expresar su ecuación diferencial (el cual se obtiene en el body de la request en JSON) y entrega la expresión simbólica equivalente de la misma en un objeto manipulable por SymPy. Esta expresión es utilizada como entrada en el método ```latex()``` de SymPy, el cual devuelve la string correspondiente al LaTeX de la misma. El método tiene protección para malformaciones del JSON en la request y para alguna excepción que pueda generarse con la intervención de alguno de los dos métodos previamente mencionados.
+
+### Ruta ```/image/text```
+```python
+@app.route("/image/text", methods = ["POST"])
+def getTextFromImage():
+
+    @after_this_request
+    def add_header(response):
+        response.headers.add('Access-Control-Allow-Origin', '*')
+        return response
+
+    # Check inputs
+    jsonInput = request.get_json()
+    if (jsonInput == None):
+        return jsonify({ "status": "error on json" })
+    inputString = jsonInput["image"]
+    if (inputString == None):
+        return jsonify({ "status": "error on string" })
+    
+    # Call function
+    try:
+        text = detectText(inputString)
+    except Exception as e:
+        print(e.args[0])
+        return jsonify({ "status": e.args[0] })
+    
+    response = jsonify({ "text": text , "status": "ok" })
+    return response
+```
+Este método manda a llamar a la función ```detectText()``` del módulo de vision (detección de texto por imagen), el cual recibe una string que es la representación en Base64 de la imagen de la cuál el cliente desea obtener el texto. El método tiene protección para malformaciones del JSON en la request y para alguna excepción que pueda generarse con la intervención de la API de Google Vision en la llamada del método mencionado.
 
 ### Iniciar del servidor
 Finalmente, la última sección del archivo es la que echa a andar el servidor de Flask que ha sido configurado con las políticas de CORS y sus rutas:
