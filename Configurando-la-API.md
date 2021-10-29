@@ -69,7 +69,7 @@ Para la API desarrollada en este proyecto, las rutas que son atendidas por nuest
 
 ### TODO: Explicar la funcionalidad de cada uno de los métodos por capítulos aquí
 
-### Inicialización del servidor
+### Iniciar del servidor
 Finalmente, la última sección del archivo es la que echa a andar el servidor de Flask que ha sido configurado con las políticas de CORS y sus rutas:
 ```python
 if __name__ == "__main__":
