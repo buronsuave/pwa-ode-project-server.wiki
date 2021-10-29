@@ -198,14 +198,14 @@ Este método manda a llamar a la función ```write_atm_integrals()``` del módul
 
 ### Ruta ```/update/rec```
 ```python
-@app.route("/update/atm", methods = ["POST"])
-def updateAtmIntegrals():
-    print("Updating atomic integrals")
+@app.route("/update/rec", methods = ["POST"])
+def updateRecIntegrals():
+    print("Updating recursive integrals")
     global db
     if db is None:
         db = get_client()
 
-    write_atm_integrals(db)
+    write_rec_integrals(db)
     return "200"
 ```
 Este método manda a llamar a la función ```write_atm_integrals()``` del módulo de integración, el cual reescribe el catálogo de integrales recursivas del servidor. Para esta operación, se obtiene una instancia de un conector con Firebase que permita realizar la consulta; este cliente se obtiene con el método ```get_client()``` del mismo módulo. Es importante notar que el conector está definido como global para que se utilice la misma instancia a través de los métodos del archivo.
