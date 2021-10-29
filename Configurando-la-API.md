@@ -64,8 +64,8 @@ Para la API desarrollada en este proyecto, las rutas que son atendidas por nuest
 - ```/parse/latex```: Acepta llamadas en ```GET``` y ```POST```. Recibe la ecuación a resolver y regresa el código LaTeX correspondiente a la misma.
 - ```/image/text```: Acepta llamadas en ```POST```. Recibe una imagen codificada en Base64 y devuelve el texto interpretado en ella.
 - ```/pdf```: Acepta llamadas ```POST```. Recibe el código LaTeX de la solución construida y devuelve el pdf de correspondiente codificado en Base64.
-- ```/update/atm```: Acepta llamadas en ```POST```. Actualzia el catálogo de integrales atómicas.
-- ```/update/rec```: Acepta llamadas en ```POST```. Actualzia el catálogo de integrales recursivas.
+- ```/update/atm```: Acepta llamadas en ```POST```. Actualiza el catálogo de integrales atómicas.
+- ```/update/rec```: Acepta llamadas en ```POST```. Actualiza el catálogo de integrales recursivas.
 
 ### TODO: Explicar la funcionalidad de cada uno de los métodos por capítulos aquí
 
