@@ -15,8 +15,8 @@ from anomalies.classification_anomaly import ClassificationAnomaly
 from anomalies.completeness_anomaly import CompletenessAnomaly
 ```
 que están asociados a las excepciones personalizadas que fueron desarrolladas para el proyecto. Estas excepciones son dos para el lado del servidor:
-1. La de **clasificación**, la cual es lanzada cuando el sistema no reconoce la ecuación diferencial como uno de los tipos permitidos
-2. La de **completitud**, la cual es lanzada cuando el sistema no es capaz de resolver la ecuación diferencial. Existen diferentes formas en las que el sistema puede lanzar este tipo de excepción, las cuáles son atendidas en el apartado de excepciones del servidor.
+- La de **clasificación**, la cual es lanzada cuando el sistema no reconoce la ecuación diferencial como uno de los tipos permitidos
+- La de **completitud**, la cual es lanzada cuando el sistema no es capaz de resolver la ecuación diferencial. Existen diferentes formas en las que el sistema puede lanzar este tipo de excepción, las cuáles son atendidas en el apartado de excepciones del servidor.
 
 En el siguiente bloque de imports:
 ```python
@@ -37,3 +37,18 @@ se incluyen los métodos destinados a las funciones representativas de los sigui
 - Traductor (destinado a traducir la ecuación de entrada en formato LaTeX y SymPy)
 - Detección de Texto en Imagen (intervención de la API de Google Cloud para Vision Services)
 - Integrador (parte del módulo destinada para atender el evento diario de actualziación del catálogo)
+
+## Estructura del archivo api.py
+Después de las llamadas para importar a los módulo externos, la estructura del archivo se distribuye en 4 secciones:
+- Configurar el servidor de Flask 
+- Cabeceras de rutas 
+- Funciones por ruta
+- Inicializar el servidor de Flask
+Las secciones 2 y 3 van a su vez en parejas para especificar que función debe implementarse según sea la solicitud que haya sido solicitada para el servidor Flask.
+
+El primero de estos bloques (el de configuración) luce como sigue:
+```python
+app = Flask(__name__)
+CORS(app)
+```
+en el cual se aplican las configuración por defecto de CORS (Cross-Origin Resource Sharing) para la comunicación de agentes externos con el servidor de Flask. Además, se crea el objeto 
