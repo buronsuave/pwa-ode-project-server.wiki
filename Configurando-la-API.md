@@ -156,9 +156,61 @@ def getTextFromImage():
     response = jsonify({ "text": text , "status": "ok" })
     return response
 ```
-Este método manda a llamar a la función ```detectText()``` del módulo de vision (detección de texto por imagen), el cual recibe una string que es la representación en Base64 de la imagen de la cuál el cliente desea obtener el texto. El método tiene protección para malformaciones del JSON en la request y para alguna excepción que pueda generarse con la intervención de la API de Google Vision en la llamada del método mencionado.
+Este método manda a llamar a la función ```detectText()``` del módulo de vision (detección de texto por imagen), el cual recibe una string que es la representación en Base64 de la imagen de la cuál el cliente desea obtener el texto, la cual se obtiene en el body de la request en JSON. El método tiene protección para malformaciones del JSON en la request y para alguna excepción que pueda generarse con la intervención de la API de Google Vision en la llamada del método mencionado.
 
-### Iniciar del servidor
+### Ruta ```/pdf```
+```python
+@app.route("/pdf", methods = ["POST"])
+def getPDFFromLatex():
+    # Check inputs
+    jsonInput = request.get_json()
+    if (jsonInput == None):
+        return jsonify({ "status": "error on json" })
+    inputString = jsonInput["latex"]
+    if (inputString == None):
+        return jsonify({ "status": "error on string" })
+    
+    # Call function
+    try:
+        text = text_to_pdf(inputString)
+    except Exception as e:
+        print(e)
+        return jsonify({ "status": e.args[0] })
+    
+    response = jsonify({ "text": text , "status": "ok" })
+    return response
+```
+Este método manda a llamar a la función ```text_to_pdf()``` del módulo de compilación, el cual recibe una string que es el texto en formato LaTeX de su solución, la cual se obtiene a su vez desde el body de la request en formato JSON. El método tiene protección para malformaciones del JSON en la request y para alguna excepción que pueda generarse con la intervención del módulo compilador de LaTeX.
+
+### Ruta ```/update/atm```
+```python
+@app.route("/update/atm", methods = ["POST"])
+def updateAtmIntegrals():
+    print("Updating atomic integrals")
+    global db
+    if db is None:
+        db = get_client()
+
+    write_atm_integrals(db)
+    return "200"
+```
+Este método manda a llamar a la función ```write_atm_integrals()``` del módulo de integración, el cual reescribe el catálogo de integrales atómicas del servidor. Para esta operación, se obtiene una instancia de un conector con Firebase que permita realizar la consulta; este cliente se obtiene con el método ```get_client()``` del mismo módulo. Es importante notar que el conector está definido como global para que se utilice la misma instancia a través de los métodos del archivo.
+
+### Ruta ```/update/rec```
+```python
+@app.route("/update/atm", methods = ["POST"])
+def updateAtmIntegrals():
+    print("Updating atomic integrals")
+    global db
+    if db is None:
+        db = get_client()
+
+    write_atm_integrals(db)
+    return "200"
+```
+Este método manda a llamar a la función ```write_atm_integrals()``` del módulo de integración, el cual reescribe el catálogo de integrales recursivas del servidor. Para esta operación, se obtiene una instancia de un conector con Firebase que permita realizar la consulta; este cliente se obtiene con el método ```get_client()``` del mismo módulo. Es importante notar que el conector está definido como global para que se utilice la misma instancia a través de los métodos del archivo.
+
+### Iniciar el servidor
 Finalmente, la última sección del archivo es la que echa a andar el servidor de Flask que ha sido configurado con las políticas de CORS y sus rutas:
 ```python
 if __name__ == "__main__":
