@@ -1,5 +1,5 @@
 ## Introducción
-El módulo controlador es el encargado de llevar el flujo de las soluciones de cada uno de los tipos de ecuaciones diferenciales. Es por ello que la intervención de este módulo se lleva en dos partes: Una etapa de clasificación y una de resolución. En este apartado hablaremos de la estructura general del módulo y en los siguientes apartados se dará mayor profundidad al estudio de cada parte del clasificador y de los solvers.
+El módulo controlador es el encargado de llevar el flujo de las soluciones de cada uno de los tipos de ecuaciones diferenciales. Es por ello que la intervención de este módulo se lleva en dos partes: Una etapa de clasificación y una de resolución. En este apartado hablaremos de la estructura general del archivo [controller.py](https://github.com/buronsuave/pwa-ode-project-server/blob/master/solvers/controller.py) y en los siguientes apartados se dará mayor profundidad al estudio de cada parte del clasificador y de los solvers.
 
 ## Imports
 Se importan las excepciones personalizadas del sistema: La de completitud y la de clasificación.
