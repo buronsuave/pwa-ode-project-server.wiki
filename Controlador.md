@@ -33,7 +33,7 @@ El archivo controller.py es básicamente la definición de la función ```solve(
 - ```inputString```: Se espera que sea una string que contenga la ecuación diferencial a resolver en formato LaTeX
 - ```user_type```: Se espera que sea una string con alguno de los siguientes dos valores: "teacher", "student". El valor por defecto es "student".
 El método retorna un arreglo de pasos para resolver la ecuación diferencial. La estructura de este arreglo es, en formato JSON:
-```json
+```js
 // Solución
 [
     // Paso 1
