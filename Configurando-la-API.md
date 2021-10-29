@@ -58,5 +58,6 @@ def function_name():
     # Function Body
 ```
 Para la API desarrollada en este proyecto, las rutas que son atendidas por nuestro servidor son:
-- ```/solve```
+```/solve```: Acepta llamadas en ```GET``` y ```POST```. Recibe la ecuación diferencial a resolver en LaTeX y regresa su solución paso a paso escrita en LaTeX
+ 
 
