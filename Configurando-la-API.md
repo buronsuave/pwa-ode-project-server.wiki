@@ -69,9 +69,11 @@ Para la API desarrollada en este proyecto, las rutas que son atendidas por nuest
 
 ### TODO: Explicar la funcionalidad de cada uno de los métodos por capítulos aquí
 
-### Ruta /solve
+### Ruta ```/solve```
 ```python
-# Check inputs
+@app.route("/solve", methods = ["POST", "GET"])
+def getSolve():
+    # Check inputs
     jsonInput = request.get_json()  
     if (jsonInput == None) :
         return jsonify({ "status": "error on json" })
@@ -99,7 +101,7 @@ Para la API desarrollada en este proyecto, las rutas que son atendidas por nuest
     except Exception as e:
         return jsonify({ "exception": "generic", "status": e.args[0] })
 ```
-Este método manda a llamar a la función ```python solve()``` del módulo clasificador. Obtiene la ecuación diferencial codificada en LaTeX a partir del body de la request realizada por parte del cliente. El método posee además protección para solicitudes malformadas ya sea por un JSON mal escrito o por la ausencia del campo buscado. Una vez llamado el proceso de solución, el módulo queda a la espera de alguna excepción, teniendo soporte especial para las propias del servidor (de clasificación y completitud) y un soporte genérico para otras excepciones no clasificadas. En cualquiera de estos casos, se envía una respuesta codificada en JSON al cliente en el cuál se encapsula el resultado de la intervención del servidor para resolver la ecuación diferencial. 
+Este método manda a llamar a la función ```solve()``` del módulo clasificador. Obtiene la ecuación diferencial codificada en LaTeX a partir del body de la request realizada por parte del cliente. El método posee además protección para solicitudes malformadas ya sea por un JSON mal escrito o por la ausencia del campo buscado. Una vez llamado el proceso de solución, el módulo queda a la espera de alguna excepción, teniendo soporte especial para las propias del servidor (de clasificación y completitud) y un soporte genérico para otras excepciones no clasificadas. En cualquiera de estos casos, se envía una respuesta codificada en JSON al cliente en el cuál se encapsula el resultado de la intervención del servidor para resolver la ecuación diferencial. 
 
 ### Iniciar del servidor
 Finalmente, la última sección del archivo es la que echa a andar el servidor de Flask que ha sido configurado con las políticas de CORS y sus rutas:
