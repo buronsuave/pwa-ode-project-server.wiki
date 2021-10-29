@@ -16,4 +16,24 @@ from anomalies.completeness_anomaly import CompletenessAnomaly
 ```
 que están asociados a las excepciones personalizadas que fueron desarrolladas para el proyecto. Estas excepciones son dos para el lado del servidor:
 1. La de **clasificación**, la cual es lanzada cuando el sistema no reconoce la ecuación diferencial como uno de los tipos permitidos
-2. La de **completitud**, la cual es lanzada cuando el sistema no es capaz de resolver la ecuación diferencial. Existen diferentes formas en las que el sistema puede lanzar este tipo de excepción, las cuáles son atendidas en el apartado de excepciones del servidor
+2. La de **completitud**, la cual es lanzada cuando el sistema no es capaz de resolver la ecuación diferencial. Existen diferentes formas en las que el sistema puede lanzar este tipo de excepción, las cuáles son atendidas en el apartado de excepciones del servidor.
+
+En el siguiente bloque de imports:
+```python
+from sympy import parse_expr, latex
+from compiler.textopdf import text_to_pdf
+```
+se incluye el control de expresiones de SymPy para reaizar conversiones entre los formatos LaTeX, SymPy string y Python String. Además, el segundo método importando fue desarrollado para obtener el pdf (compilado de LaTeX) de la solución que le es presentada al cliente de su ecuación diferencial. Se hablará más a detalle de su funcionamiento al abordar el módulo de compilación
+
+En el último bloque de imports:
+```python
+from solvers.controller import solve
+from parsers.parse_sympy import parseSympy, parseLatex
+from vision.text_detection import detectText
+from integrals.updater import get_client, write_atm_integrals, write_rec_integrals
+```
+se incluyen los métodos destinados a las funciones representativas de los siguientes módulos:
+- Controlador (destinado a resolver la ecuación diferencial)
+- Traductor (destinado a traducir la ecuación de entrada en formato LaTeX y SymPy)
+- Detección de Texto en Imagen (intervención de la API de Google Cloud para Vision Services)
+- Integrador (parte del módulo destinada para atender el evento diario de actualziación del catálogo)
