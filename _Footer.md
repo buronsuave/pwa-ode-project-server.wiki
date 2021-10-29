@@ -1,1 +1,1 @@
-Este proyecto fue elaborado con la contribución de [David López](https://github.com/buronsuave), [Andrés Huerta](https://github.com/AndresHv07) y [Daniel Tejeda](https://github.com/FGauss)
+Este proyecto fue elaborado por [David López](https://github.com/buronsuave), [Andrés Huerta](https://github.com/AndresHv07) y [Daniel Tejeda](https://github.com/FGauss)
