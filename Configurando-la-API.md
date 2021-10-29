@@ -39,16 +39,24 @@ se incluyen los métodos destinados a las funciones representativas de los sigui
 - Integrador (parte del módulo destinada para atender el evento diario de actualziación del catálogo)
 
 ## Estructura del archivo api.py
-Después de las llamadas para importar a los módulo externos, la estructura del archivo se distribuye en 4 secciones:
+Después de las llamadas para importar a los módulo externos, la estructura del archivo se distribuye en 3 secciones:
 - Configurar el servidor de Flask 
-- Cabeceras de rutas 
-- Funciones por ruta
+- Cabeceras de rutas y métodos asociados
 - Inicializar el servidor de Flask
-Las secciones 2 y 3 van a su vez en parejas para especificar que función debe implementarse según sea la solicitud que haya sido solicitada para el servidor Flask.
 
 El primero de estos bloques (el de configuración) luce como sigue:
 ```python
 app = Flask(__name__)
 CORS(app)
 ```
-en el cual se aplican las configuración por defecto de CORS (Cross-Origin Resource Sharing) para la comunicación de agentes externos con el servidor de Flask. Además, se crea el objeto 
+en el cual se aplican las configuración por defecto de CORS (Cross-Origin Resource Sharing) para la comunicación de agentes externos con la instancia del servidor Flask que generamos.
+
+La segunda sección de este archivo posee los métodos y rutas que podrá atender el servidor de Flask. La forma general con la que están escritos estos métodos es la siguiente:
+```python
+@app.route("/route", methods = ["POST", "GET"])
+def function_name():
+    # Function Body
+```
+Para la API desarrollada en este proyecto, las rutas que son atendidas por nuestro servidor son:
+- ```/solve```
+
