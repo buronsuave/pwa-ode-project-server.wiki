@@ -86,7 +86,7 @@ Dependiendo del tipo de ecuaciòn diferencial obtenida llamaremos a su funciòn 
             print("Global Difficulty: " + str(global_difficulty))
             return solveArray[1] 
 ```
-En caso de que la ecuaciòn no se pueda clasificar (el sistema no tiene soporte para ese tipo de ecuaciòn) se arrojarà la excepciòn ```ClassificationAnomaly```, dicha excepciòn se maneja utilzando la funciòn de sympy para resolver ecuaciones diferenciales y se retornara unicamente un paso que contiene la soluciòn asi como un mensaje en el que se indica que fue la funciòn interna de sympy quien resolvio la ecuaciòn.
+En caso de que la ecuaciòn no se pueda clasificar (el sistema no tiene soporte para ese tipo de ecuaciòn) se arrojarà la excepciòn ```ClassificationAnomaly```, dicha excepciòn se maneja utilzando la funciòn de sympy para resolver ecuaciones diferenciales y se retornara unicamente un paso que contiene la soluciòn asi como un mensaje en el que se indica que fue la funciòn interna de ```sympy``` quien resolvio la ecuaciòn.
 ```python
 except ClassificationAnomaly as clsa:
         print("undefined classification")
