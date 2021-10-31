@@ -54,9 +54,36 @@ Una ves convertida la ecuación debemos clasificarla de forma que sepamos que ti
         odeType = classify(str(equation) + "= 0")
         print("ODE TYPE: " + odeType)
         print()
+
         # Global difficulty 
         global global_difficulty 
         global_difficulty = 0
 ```
+Dependiendo del tipo de ecuaciòn diferencial obtenida llamaremos a su funciòn correspondiente para soluionarla y retornar dicha soluciòn. 
+```python
+        if odeType == "separable":
+            solveArray = solveSeparable(str(equation) + "= 0", 'y', user_type)
+            print("Global Difficulty: " + str(global_difficulty))
+            return solveArray[1]
 
+        elif odeType == "linear":
+            solveArray = solveLinear(str(equation) + "= 0", 'y')
+            print("Global Difficulty: " + str(global_difficulty))
+            return solveArray[1]
+
+        elif odeType == "reducible":
+            solveArray = solveReducibleToLinear(str(equation) + "= 0")
+            print("Global Difficulty: " + str(global_difficulty))
+            return solveArray[1]
+
+        elif odeType == "homogeneous":
+            solveArray = solveHomogeneous(str(equation) + "= 0", user_type)
+            print("Global Difficulty: " + str(global_difficulty))
+            return solveArray[1]
+
+        elif odeType == "exact":
+            solveArray = solveExact(str(equation) + "= 0")
+            print("Global Difficulty: " + str(global_difficulty))
+            return solveArray[1] 
+```
 
