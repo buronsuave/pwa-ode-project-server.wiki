@@ -11,3 +11,27 @@ Dentro del apartado del solver trataremos los distintos metodos que se implement
 6. [E.D. N-orden](https://github.com/buronsuave/pwa-ode-project-server/blob/master/solvers/sys_solvers/solve_n_order.py)
 7. [E.D. Reducible a linear](https://github.com/buronsuave/pwa-ode-project-server/blob/master/solvers/sys_solvers/solve_reducible_linear.py)
 8. [E.D. Separable](https://github.com/buronsuave/pwa-ode-project-server/blob/master/solvers/sys_solvers/solve_separable.py)
+
+
+## Controlador
+# Imports
+Comenzamos importando las anomalias/excepciones personalizadas que requeriremos en caso de que se sucite una excepción.
+```
+from anomalies.classification_anomaly import ClassificationAnomaly
+from anomalies.completeness_anomaly import CompletenessAnomaly
+```
+Importamos las librerias de sympy que nos serán de utilidad para manipular algebraicamente nuestra expresión, asi como el simbolo x que es por default nuestra varaiable independiente y el metodo para convertir expresiones de sympy a latex. 
+```
+from sympy import *
+from sympy.abc import x
+from parsers.parse_sympy import parseLatex
+```
+Importamos también los distintos metodos para la resolución de las ecuaciones diferenciales de forma que podamos retornar un metodo en especifico.
+```
+from solvers.sys_solvers.solve_separable import solveSeparable
+from solvers.sys_solvers.solve_linear import solveLinear
+from solvers.sys_solvers.solve_homogeneous import solveHomogeneous
+from solvers.sys_solvers.solve_exact import solveExact
+from solvers.sys_solvers.solve_reducible_linear import solveReducibleToLinear
+from classficators.classificator import classify
+```
