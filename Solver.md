@@ -35,3 +35,16 @@ from solvers.sys_solvers.solve_exact import solveExact
 from solvers.sys_solvers.solve_reducible_linear import solveReducibleToLinear
 from classficators.classificator import classify
 ```
+
+## Funciones y Métodos
+Funcion Solve: Recibe la ecuación diferencial a evaluar en ```string``` como ```input string``` así como el tipo de usuario ```user_type```.
+El primer paso es convertir a un formato que sympy pueda entender la ecuación escrita en ```string```, en caso de que no pueda convertirla se arroja una excepción que podemos manejar.
+```python
+ # Parse Latex expression 
+    try:
+        equation = parseLatex(inputString)
+    except Exception as e:
+        raise e
+```
+
+
