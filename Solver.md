@@ -47,5 +47,16 @@ def solve(inputString, user_type):
     except Exception as e:
         raise e
 ```
+Una ves convertida la ecuación debemos clasificarla de forma que sepamos que tipo de solucion debemos aplicar, hacemos una llamada a la función ```clasify```. Así inicializamos la variable ```global``` ```global_dificulty``` un parámetro que nos indica la complejidad de una ecuación en particular y nos permite interrumpir el proceso de solución si este se vuelve muy engorroso. 
+```python 
+   try:
+        # Classify ODE. Could raise a Classification Anomaly
+        odeType = classify(str(equation) + "= 0")
+        print("ODE TYPE: " + odeType)
+        print()
+        # Global difficulty 
+        global global_difficulty 
+        global_difficulty = 0
+```
 
 
