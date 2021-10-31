@@ -40,6 +40,7 @@ from classficators.classificator import classify
 Funcion Solve: Recibe la ecuación diferencial a evaluar en ```string``` como ```input string``` así como el tipo de usuario ```user_type```.
 El primer paso es convertir a un formato que sympy pueda entender la ecuación escrita en ```string```, en caso de que no pueda convertirla se arroja una excepción que podemos manejar.
 ```python
+def solve(inputString, user_type):
  # Parse Latex expression 
     try:
         equation = parseLatex(inputString)
