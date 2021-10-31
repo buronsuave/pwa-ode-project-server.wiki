@@ -59,7 +59,7 @@ Una ves convertida la ecuación debemos clasificarla de forma que sepamos que ti
         global global_difficulty 
         global_difficulty = 0
 ```
-Dependiendo del tipo de ecuaciòn diferencial obtenida llamaremos a su funciòn correspondiente para soluionarla y retornar dicha soluciòn. 
+Dependiendo del tipo de ecuaciòn diferencial obtenida llamaremos a su funciòn correspondiente para solucionarla y retornar dicha soluciòn. 
 ```python
         if odeType == "separable":
             solveArray = solveSeparable(str(equation) + "= 0", 'y', user_type)
@@ -86,4 +86,52 @@ Dependiendo del tipo de ecuaciòn diferencial obtenida llamaremos a su funciòn 
             print("Global Difficulty: " + str(global_difficulty))
             return solveArray[1] 
 ```
+En caso de que la ecuaciòn no se pueda clasificar (el sistema no tiene soporte para ese tipo de ecuaciòn) se arrojarà la excepciòn ```ClassificationAnomaly```, dicha excepciòn se maneja utilzando la funciòn de sympy para resolver ecuaciones diferenciales y se retornara unicamente un paso que contiene la soluciòn asi como un mensaje en el que se indica que fue la funciòn interna de sympy quien resolvio la ecuaciòn.
+```python
+print("undefined classification")
+        try:
+            # Launch DSolve intervention for solving an undefined ODE type on server
+            solveSingle = dsolve(Eq(equation, 0), Function('y')(x))
 
+            # Create single step in case of found a solution
+            solveArray = []
+            step = []
+            step.append(latex("- Solve with DSolve (backup system): ") + "\\\\ \\\\")
+            subSteps = []
+            h0 = latex("The server was not able to build the steps for the solution.") + "\\\\ \\\\" + latex("However, the solution found was the following:") + "\\\\ \\\\"
+            eq0 = "$" + latex(solveSingle) + "$" + "\\\\ \\\\"
+            subSteps.append(h0)
+            subSteps.append(eq0)
+            step.append(subSteps)
+            solveArray.append(step)
+            clsa.set_final_solve(solveArray)
+        except Exception as e:
+            print(e.args[0])
+        finally:
+            raise clsa
+```
+En caso de que la ecuaciòn se haya podido clasificar con exito pero sin llegar hasta su completa resoluciòn se levantarà la excepciòn ```CompletenessAnomaly``` que se manejarà de igual manera utilizando la funcion interna de ```sympy``` para resolver ecuaciones diferenciales ```dsolve()```, el sistema pondrà los pasos parciales que logro resolver y al final indicarà que no pudo llegar a la respuesta final y que utilizo la funciòn de ```sympy``` para encontrar la soluciòn.
+```python
+  except CompletenessAnomaly as ca:
+        print("unsolvable by the system")
+        print("Global Difficulty: " + str(global_difficulty))
+        try:
+            # Launch DSolve intervention for solving an uncompleted ODE on server
+            solveSingle = dsolve(Eq(equation, 0), Function('y')(x))
+            step = []
+            step.append(latex("- Solve with DSolve (backup system): ") + "\\\\ \\\\")
+            subSteps = []
+            h0 = latex("The server was not able to complete the steps for the solution.") + "\\\\ \\\\" + latex("However, the solution found was the following:") + "\\\\ \\\\"
+            eq0 = "$" + latex(solveSingle) + "$" + "\\\\ \\\\"
+            subSteps.append(h0)
+            subSteps.append(eq0)
+            step.append(subSteps)
+            ca.append_final_solve(step)
+        except Exception as e:
+            print(e.args[0])
+        finally:
+            raise ca
+```
+
+
+ 
