@@ -16,18 +16,18 @@ Dentro del apartado del solver trataremos los distintos metodos que se implement
 ## Controlador
 # Imports
 Comenzamos importando las anomalias/excepciones personalizadas que requeriremos en caso de que se sucite una excepción.
-```
+```python
 from anomalies.classification_anomaly import ClassificationAnomaly
 from anomalies.completeness_anomaly import CompletenessAnomaly
 ```
 Importamos las librerias de sympy que nos serán de utilidad para manipular algebraicamente nuestra expresión, asi como el simbolo x que es por default nuestra varaiable independiente y el metodo para convertir expresiones de sympy a latex. 
-```
+```python
 from sympy import *
 from sympy.abc import x
 from parsers.parse_sympy import parseLatex
 ```
 Importamos también los distintos metodos para la resolución de las ecuaciones diferenciales de forma que podamos retornar un metodo en especifico.
-```
+```python
 from solvers.sys_solvers.solve_separable import solveSeparable
 from solvers.sys_solvers.solve_linear import solveLinear
 from solvers.sys_solvers.solve_homogeneous import solveHomogeneous
